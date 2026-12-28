@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medikalipo Beauty Center | Güzelliğin En Doğal Hali</title>
+  <meta name="description" content="Medikalipo Beauty Center Bartın. Bölgesel incelme, protez tırnak, hydrafacial cilt bakımı, lazer epilasyon ve kaşmir kirpik hizmetleri." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #f8eaf3;
+      --bg-lavender: #f3e4f2;
+      --bg-cream: #fcf7fa;
+      --plum: #592049;
+      --plum-soft: #7a3c68;
+      --gold: #c9a45c;
+      --text: #3a2333;
+      --muted: #6e5265;
+      --radius: 22px;
+      --shadow: 0 14px 36px rgba(89, 32, 73, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-pink) 0%, var(--bg-cream) 40%, var(--bg-lavender) 100%);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; color: var(--plum); }
+
+    .hero {
+      min-height: 82vh; display: flex; align-items: center; padding: 56px 24px;
+      background:
+        linear-gradient(90deg, rgba(252, 242, 248, 0.62) 0%, rgba(250, 236, 245, 0.28) 38%, rgba(250, 236, 245, 0) 68%),
+        url('hero.webp') center right / cover no-repeat;
+      border-bottom: 1px solid rgba(201, 164, 92, 0.25);
+    }
+    .hero-inner { max-width: 1180px; width: 100%; margin: 0 auto; }
+    .hero-brand { max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-badge {
+      display: inline-flex; width: fit-content; padding: 6px 14px;
+      border: 1px solid var(--gold); border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      color: var(--plum); background: rgba(255,255,255,0.82);
+    }
+    .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.1rem); line-height: 1.06; font-weight: 700; }
+    .hero-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.65rem; color: #a67c32; }
+    .hero-desc { color: var(--text); max-width: 470px; font-size: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: 0.2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--plum), var(--plum-soft)); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.9); color: var(--plum); border-color: var(--gold); }
+
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 40; padding: 14px 16px;
+      background: rgba(252, 247, 250, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.3);
+    }
+    .nav-boxes { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .nav-box {
+      padding: 10px 18px; border-radius: 14px; border: 1.5px solid rgba(201, 164, 92, 0.65);
+      background: #fff; color: var(--plum); font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .nav-box.active { background: var(--plum); color: #fff; border-color: var(--gold); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 36px 20px 70px; }
+    .spa-section { display: none; }
+    .spa-section.active { display: block; }
+    .section-title { text-align: center; margin-bottom: 34px; }
+    .section-title h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); margin-bottom: 8px; }
+    .section-title p { color: var(--muted); max-width: 640px; margin: 0 auto; }
+    .gold-line { width: 72px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 12px auto 0; }
+
+    .service-row {
+      display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 44px;
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #f8edf4;
+    }
+    .service-text { padding: 38px 36px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; opacity: 0; transform: translateX(-34px); transition: 0.7s ease; }
+    .service-media { overflow: hidden; opacity: 0; transform: translateX(34px); transition: 0.7s ease; }
+    .service-media img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; display: block; }
+    .service-row.visible .service-text, .service-row.visible .service-media { opacity: 1; transform: translateX(0); }
+
+    .gallery-grid, .services-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .gallery-item { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+    .gallery-item img { width: 100%; height: 280px; object-fit: cover; display: block; }
+    .catalog-card, .info-card { background: #fff; border: 1.5px solid rgba(201, 164, 92, 0.45); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .hours-list { list-style: none; margin-top: 12px; }
+    .hours-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(201, 164, 92, 0.4); }
+
+    footer { background: #fff; border-top: 1.5px solid rgba(201, 164, 92, 0.5); padding: 40px 20px 28px; color: var(--muted); }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
+    .footer-bottom { max-width: 1180px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid rgba(201, 164, 92, 0.25); text-align: center; font-size: 0.85rem; }
+    .secret-trigger { cursor: pointer; user-select: none; font-weight: 700; color: var(--plum); }
+
+    .wa-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60; padding: 13px 20px;
+      border-radius: 999px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .service-row, .contact-grid, .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-brand">
+        <span class="hero-badge">Bartın • medikalipo.com</span>
+        <h1>Medikalipo<br>Estetik &amp; Güzellik</h1>
+        <p class="hero-sub">Güzelliğin En Doğal Hali</p>
+        <p class="hero-desc">Bartın'da zarafet, hijyen ve kişiye özel bakım anlayışıyla kendinizi iyi ve güvende hissedeceğiniz bir güzellik deneyimi sunuyoruz.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary wa-dynamic" href="#" target="_blank" rel="noopener">Randevu Al</a>
+          <a class="btn btn-outline" href="#iletisim" onclick="switchSection('iletisim'); return false;">İletişim &amp; Adres</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-boxes">
+      <button class="nav-box active" data-target="anasayfa" onclick="switchSection('anasayfa')">Ana Sayfa</button>
+      <button class="nav-box" data-target="hakkimizda" onclick="switchSection('hakkimizda')">Hakkımızda</button>
+      <button class="nav-box" data-target="iletisim" onclick="switchSection('iletisim')">İletişim-Randevu</button>
+      <button class="nav-box" data-target="galeri" onclick="switchSection('galeri')">Galeri</button>
+      <button class="nav-box" data-target="hizmetlerimiz" onclick="switchSection('hizmetlerimiz')">Hizmetlerimiz</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="anasayfa" class="spa-section active">
+      <div class="section-title">
+        <h2>Öne Çıkan Bakımlarımız</h2>
+        <p>Sizin için özenle hazırladığımız bakım ve güzellik uygulamalarını keşfedin.</p>
+        <div class="gold-line"></div>
+      </div>
+      <div id="homeServicesContainer"></div>
+    </section>
+
+    <section id="hakkimizda" class="spa-section">
+      <div class="section-title"><h2>Hakkımızda</h2><div class="gold-line"></div></div>
+      <div class="info-card">
+        <h3 id="aboutTitle" style="font-size:2rem; margin-bottom:12px;"></h3>
+        <p id="aboutSubtitle" style="color:var(--muted); margin-bottom:12px;"></p>
+        <div id="aboutContent" style="white-space:pre-line; color:var(--text);"></div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="spa-section">
+      <div class="section-title"><h2>İletişim &amp; Randevu</h2><div class="gold-line"></div></div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <h3 style="font-size:1.8rem; margin-bottom:12px;">Adres &amp; Telefon</h3>
+          <p style="margin-bottom:12px;"><strong>Adres:</strong><br><span id="contactAddressText"></span></p>
+          <p style="margin-bottom:20px;"><strong>Telefon / WhatsApp:</strong> <span id="contactPhoneText"></span></p>
+          <a class="btn btn-primary wa-dynamic" href="#" target="_blank" rel="noopener">WhatsApp ile Randevu Al</a>
+        </div>
+        <div class="info-card">
+          <h3 style="font-size:1.8rem; margin-bottom:6px;">Çalışma Saatleri</h3>
+          <ul class="hours-list" id="contactHoursList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri" class="spa-section">
+      <div class="section-title"><h2>Galeri</h2><div class="gold-line"></div></div>
+      <div class="gallery-grid" id="galleryContainer"></div>
+    </section>
+
+    <section id="hizmetlerimiz" class="spa-section">
+      <div class="section-title"><h2>Hizmetlerimiz</h2><div class="gold-line"></div></div>
+      <div class="services-catalog" id="catalogContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><h4>Medikalipo Beauty Center</h4><p id="footerAddress"></p></div>
+      <div><h4>İletişim</h4><p>Telefon / WhatsApp: <span id="footerPhone"></span></p><p>Web: <span id="footerWeb"></span></p></div>
+      <div><h4>Çalışma Saatleri</h4><p id="footerHoursSummary"></p></div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="secretYearTrigger" class="secret-trigger">2026</span> Medikalipo Beauty Center. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+  <a class="wa-float wa-dynamic" href="#" target="_blank" rel="noopener">WhatsApp Randevu</a>
+
+  <script>
+    const DEFAULT_DATA = {
+      about: {
+        title: "Medikalipo Beauty Center",
+        subtitle: "Güler yüzlü ekibimiz ve hijyenik ortamımızla Bartın'da güvenle tercih edilen güzellik merkezi.",
+        content: "Medikalipo Beauty Center, Kemer Köprü, 886. Sk. Gözen Demir Sitesi E Blok Dükkan 4, 74100 Merkez/Bartın adresinde hizmet vermektedir."
+      },
+      contact: {
+        address: "Medikalipo Beauty Center, Kemer Köprü, 886. Sk. Gözen Demir Sitesi E Blok Dükkan 4, 74100 Merkez/Bartın.",
+        phone: "+90 541 340 44 22",
+        waNumber: "905413404422",
+        web: "medikalipo.com",
+        hours: [
+          { day: "Pazartesi", value: "09.00–20.00" },
+          { day: "Salı", value: "09.00–20.00" },
+          { day: "Çarşamba", value: "09.00–20.00" },
+          { day: "Perşembe", value: "09.00–20.00" },
+          { day: "Cuma", value: "09.00–20.00" },
+          { day: "Cumartesi", value: "09.00–20.00" },
+          { day: "Pazar", value: "Kapalı" }
+        ]
+      },
+      homeServices: [
+        { title: "Bölgesel İncelme", desc: "Kişiye özel bölgesel bakım uygulamaları.", img: "bolgesel-incelme.webp" },
+        { title: "Protez Tırnak", desc: "Doğal ve estetik protez tırnak uygulamaları.", img: "protez-tirnak.webp" },
+        { title: "Hydrafacial Cilt Bakımı", desc: "Cildinize ferahlık ve nem desteği.", img: "hydrafacial.webp" },
+        { title: "Lazer Epilasyon", desc: "Hijyenik ve konforlu lazer epilasyon.", img: "lazer-epilasyon.webp" },
+        { title: "Kaşmir Kirpik", desc: "Doğal hacimli kirpik uygulaması.", img: "kasmir-kirpik.webp" }
+      ],
+      gallery: ["bolgesel-incelme.webp", "protez-tirnak.webp", "hydrafacial.webp", "lazer-epilasyon.webp", "kasmir-kirpik.webp"],
+      catalogServices: [
+        { name: "Epilasyon", desc: "Cilt tipinize uygun lazer epilasyon." },
+        { name: "Kaş tasarımı", desc: "Yüz hatlarınıza uygun tasarım." },
+        { name: "Protez tırnak", desc: "Zarif protez tırnak uygulamaları." },
+        { name: "Kaşmir kirpik", desc: "Doğal hacimli kirpik uygulaması." },
+        { name: "Bölgesel incelme", desc: "Konforlu bölgesel bakım seansları." },
+        { name: "Manikür", desc: "Özenli el ve tırnak bakımı." },
+        { name: "İpek kirpik", desc: "Belirgin ve etkileyici bakışlar." },
+        { name: "Cilt bakımı", desc: "Arındırıcı ve nemlendirici bakım." }
+      ]
+    };
+
+    let siteData = structuredClone(DEFAULT_DATA);
+
+    // En alttaki 2026'ya 4 kez tıklayınca admin.html açılır
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById("secretYearTrigger").addEventListener("click", () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => { clickCount = 0; }, 1600);
+      if (clickCount >= 4) {
+        clickCount = 0;
+        window.location.href = "./admin.html";
+      }
+    });
+
+    function switchSection(id) {
+      document.querySelectorAll(".spa-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-box").forEach(b => b.classList.remove("active"));
+      document.getElementById(id)?.classList.add("active");
+      document.querySelector(`.nav-box[data-target="${id}"]`)?.classList.add("active");
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => e.target.classList.toggle("visible", e.isIntersecting));
+    }, { threshold: 0.15 });
+
+    function renderSite() {
+      const waUrl = `https://wa.me/${siteData.contact.waNumber}?text=${encodeURIComponent("Merhaba, randevu almak istiyorum.")}`;
+      document.querySelectorAll(".wa-dynamic").forEach(a => a.href = waUrl);
+
+      document.getElementById("aboutTitle").textContent = siteData.about.title;
+      document.getElementById("aboutSubtitle").textContent = siteData.about.subtitle;
+      document.getElementById("aboutContent").textContent = siteData.about.content;
+
+      document.getElementById("contactAddressText").textContent = siteData.contact.address;
+      document.getElementById("contactPhoneText").textContent = siteData.contact.phone;
+      document.getElementById("footerAddress").textContent = siteData.contact.address;
+      document.getElementById("footerPhone").textContent = siteData.contact.phone;
+      document.getElementById("footerWeb").textContent = siteData.contact.web;
+      document.getElementById("contactHoursList").innerHTML = siteData.contact.hours.map(h => `<li><span>${h.day}</span><strong>${h.value}</strong></li>`).join("");
+      document.getElementById("footerHoursSummary").textContent = `Pzt–Cmt: ${siteData.contact.hours[0]?.value || ""} | Pazar: ${siteData.contact.hours[6]?.value || ""}`;
+
+      document.getElementById("homeServicesContainer").innerHTML = siteData.homeServices.map(s => `
+        <article class="service-row">
+          <div class="service-text">
+            <h3>${s.title}</h3>
+            <p style="margin:12px 0 18px; color:var(--muted);">${s.desc}</p>
+            <a class="btn btn-outline" href="${waUrl}" target="_blank" rel="noopener">Bilgi &amp; Randevu</a>
+          </div>
+          <div class="service-media"><img src="${s.img}" alt="${s.title}" loading="lazy" /></div>
+        </article>
+      `).join("");
+      document.querySelectorAll(".service-row").forEach(r => observer.observe(r));
+
+      document.getElementById("galleryContainer").innerHTML = siteData.gallery.map(src => `<div class="gallery-item"><img src="${src}" alt="Galeri" loading="lazy" /></div>`).join("");
+      document.getElementById("catalogContainer").innerHTML = siteData.catalogServices.map(c => `<div class="catalog-card"><h3>${c.name}</h3><p style="color:var(--muted);">${c.desc}</p></div>`).join("");
+    }
+
+    async function loadSharedData() {
+      try {
+        const res = await fetch('./site-data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          siteData = { ...DEFAULT_DATA, ...json };
+        }
+      } catch (e) {
+        console.log("site-data.json okunamadı, varsayılan veriler kullanılıyor.");
+      }
+      renderSite();
+    }
+
+    loadSharedData();
+  </script>
+</body>
+</html>
