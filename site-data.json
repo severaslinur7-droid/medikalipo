@@ -10,21 +10,62 @@
     "waNumber": "905413404422",
     "web": "medikalipo.com",
     "hours": [
-      { "day": "Pazartesi", "value": "09.00–20.00" },
-      { "day": "Salı", "value": "09.00–20.00" },
-      { "day": "Çarşamba", "value": "09.00–20.00" },
-      { "day": "Perşembe", "value": "09.00–20.00" },
-      { "day": "Cuma", "value": "09.00–20.00" },
-      { "day": "Cumartesi", "value": "09.00–20.00" },
-      { "day": "Pazar", "value": "Kapalı" }
+      {
+        "day": "Pazartesi",
+        "value": "09.00–20.00"
+      },
+      {
+        "day": "Salı",
+        "value": "09.00–20.00"
+      },
+      {
+        "day": "Çarşamba",
+        "value": "09.00–20.00"
+      },
+      {
+        "day": "Perşembe",
+        "value": "09.00–20.00"
+      },
+      {
+        "day": "Cuma",
+        "value": "09.00–20.00"
+      },
+      {
+        "day": "Cumartesi",
+        "value": "09.00–20.00"
+      },
+      {
+        "day": "Pazar",
+        "value": "Kapalı"
+      }
     ]
   },
   "homeServices": [
-    { "title": "Bölgesel İncelme", "desc": "Kişiye özel bölgesel bakım uygulamaları.", "img": "bolgesel-incelme.webp" },
-    { "title": "Protez Tırnak", "desc": "Doğal ve estetik protez tırnak uygulamaları.", "img": "protez-tirnak.webp" },
-    { "title": "Hydrafacial Cilt Bakımı", "desc": "Cildinize ferahlık ve nem desteği.", "img": "hydrafacial.webp" },
-    { "title": "Lazer Epilasyon", "desc": "Hijyenik ve konforlu lazer epilasyon.", "img": "lazer-epilasyon.webp" },
-    { "title": "Kaşmir Kirpik", "desc": "Doğal hacimli kirpik uygulaması.", "img": "kasmir-kirpik.webp" }
+    {
+      "title": "Bölgesel İncelme",
+      "desc": "Kişiye özel bölgesel bakım uygulamaları.",
+      "img": "hydrafacial-1798488032389.webp"
+    },
+    {
+      "title": "Protez Tırnak",
+      "desc": "Doğal ve estetik protez tırnak uygulamaları.",
+      "img": "protez-tirnak.webp"
+    },
+    {
+      "title": "Hydrafacial Cilt Bakımı",
+      "desc": "Cildinize ferahlık ve nem desteği.",
+      "img": "hydrafacial.webp"
+    },
+    {
+      "title": "Lazer Epilasyon",
+      "desc": "Hijyenik ve konforlu lazer epilasyon.",
+      "img": "lazer-epilasyon.webp"
+    },
+    {
+      "title": "Kaşmir Kirpik",
+      "desc": "Doğal hacimli kirpik uygulaması.",
+      "img": "kasmir-kirpik.webp"
+    }
   ],
   "gallery": [
     "bolgesel-incelme.webp",
@@ -34,13 +75,37 @@
     "kasmir-kirpik.webp"
   ],
   "catalogServices": [
-    { "name": "Epilasyon", "desc": "Cilt tipinize uygun lazer epilasyon." },
-    { "name": "Kaş tasarımı", "desc": "Yüz hatlarınıza uygun tasarım." },
-    { "name": "Protez tırnak", "desc": "Zarif protez tırnak uygulamaları." },
-    { "name": "Kaşmir kirpik", "desc": "Doğal hacimli kirpik uygulaması." },
-    { "name": "Bölgesel incelme", "desc": "Konforlu bölgesel bakım seansları." },
-    { "name": "Manikür", "desc": "Özenli el ve tırnak bakımı." },
-    { "name": "İpek kirpik", "desc": "Belirgin ve etkileyici bakışlar." },
-    { "name": "Cilt bakımı", "desc": "Arındırıcı ve nemlendirici bakım." }
+    {
+      "name": "Epilasyon",
+      "desc": "Cilt tipinize uygun lazer epilasyon."
+    },
+    {
+      "name": "Kaş tasarımı",
+      "desc": "Yüz hatlarınıza uygun tasarım."
+    },
+    {
+      "name": "Protez tırnak",
+      "desc": "Zarif protez tırnak uygulamaları."
+    },
+    {
+      "name": "Kaşmir kirpik",
+      "desc": "Doğal hacimli kirpik uygulaması."
+    },
+    {
+      "name": "Bölgesel incelme",
+      "desc": "Konforlu bölgesel bakım seansları."
+    },
+    {
+      "name": "Manikür",
+      "desc": "Özenli el ve tırnak bakımı."
+    },
+    {
+      "name": "İpek kirpik",
+      "desc": "Belirgin ve etkileyici bakışlar."
+    },
+    {
+      "name": "Cilt bakımı",
+      "desc": "Arındırıcı ve nemlendirici bakım."
+    }
   ]
 }
